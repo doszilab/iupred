@@ -164,8 +164,8 @@ Reports are written to `.local/validation-<profile>.json`.
 The [GitHub Actions workflow](.github/workflows/ci.yml) runs unit tests,
 Nextflow lint with no warnings, stub checks, and full native and Docker
 prediction parity tests.
-Stub runs (`nextflow run . -profile test -stub-run`) only check workflow structure;
-their `*.stub.txt` files contain no prediction scores.
+Stub runs (`nextflow run . -profile test -stub-run`) only check workflow structure.
+The generated `*.stub.txt` files contain no prediction scores.
 
 Parity with the predictor website remains unverified. Executable parity checks
 are independent of website availability and are not a test of biological accuracy.
