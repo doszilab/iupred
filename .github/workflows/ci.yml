@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      NXF_SYNTAX_PARSER: v2
+      NXF_DISABLE_CHECK_LATEST: 'true'
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the workflow and bundled predictor
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Nextflow and Java
+        uses: nf-core/setup-nextflow@893c28b667aedeba26e37f296d260ccc5bc4d914 # v3
+        with:
+          version: '26.04.0'
+          java-version: '17'
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Lint without errors or warnings
+        run: |
+          mkdir -p results-ci
+          nextflow lint -output json . | tee results-ci/lint.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          summary = json.loads(Path('results-ci/lint.json').read_text())['summary']
+          if summary['errors'] or summary['warnings']:
+              raise SystemExit('Nextflow lint must have zero errors and warnings')
+          PY
+
+      - name: Test workflow stubs
+        run: nextflow run . -profile test -stub-run --outdir results-ci/stub -ansi-log false
+
+      - name: Check published stub outputs
+        run: |
+          python3 - <<'PY'
+          import csv
+          import json
+          from pathlib import Path
+          root = Path('results-ci/stub')
+          predictions = list(root.glob('*.stub.txt'))
+          provenance = list(root.glob('*.provenance.json'))
+          assert len(predictions) == 2, predictions
+          assert len(provenance) == 2, provenance
+          assert all('STUB ONLY' in p.read_text() for p in predictions)
+          assert all(json.loads(p.read_text())['stub'] is True for p in provenance)
+          with (root / 'manifests/proteins.sequences.tsv').open() as handle:
+              records = list(csv.DictReader(handle, delimiter='\t'))
+          assert len(records) == 2
+          assert len({row['sample_id'] for row in records}) == 2
+          PY
+
+      - name: Compare native predictions with the direct executable
+        run: python3 scripts/validate_integration.py
+
+      - name: Compare Docker predictions from a public runtime image
+        run: python3 scripts/validate_integration.py --profile docker

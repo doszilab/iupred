@@ -1,0 +1,17 @@
+{
+  "tool": "iupred",
+  "version": "1.0",
+  "generation": "original",
+  "source_url": "http://iupred1.elte.hu/iupred.tar.gz",
+  "archive_sha256": "4f18872689ef59cc635ff1d3a77d763847bc2b9b8268ab099615b041616e8d0f",
+  "sha256": {
+    "iupred.c": "cfd552621205eaa99c4e2f4472da6be93e1de6ac69819c6a07cbbccf27f14aa6",
+    "ss": "495067f4dc5e6b61d2c7d26a3b9dbf4d572acd5c3249f1ca4b793384922c22a6",
+    "ss_casp": "8c034f36502b561021d529c063c2981c9909774df2666c50194d95d81402a33f",
+    "histo": "071c441055a5962dfd13a61cd58fe731628c8ee2036b059ae105b0b10b96bd81",
+    "histo_casp": "4f296fa52c6d6d7dd230a84c14e064a1271a2b917148cec6c50adb0dfb3dd24d",
+    "README": "4a81b61d4a18222abd9c581063754fedeb7a259bb602855341810dc345c08cd9",
+    "LICENSE": "8273fafddc24d3b1c648b29b7eeb995f46e28991ff0e2d3d6f0cf608c96e59f3",
+    "P53_HUMAN.seq": "585bc86b6888e2683aaaed3c68644d486d0be2c7b8b4bfab98ac643c37888901"
+  }
+}

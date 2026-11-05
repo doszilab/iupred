@@ -1,0 +1,6 @@
+name: iupred-nextflow
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - c-compiler

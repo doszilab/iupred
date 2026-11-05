@@ -1,0 +1,11 @@
+.idea/
+.venv/
+.local/
+local.config
+__pycache__/
+*.pyc
+.nextflow*
+work/
+results*/
+.DS_Store
+*.sif
