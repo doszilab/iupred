@@ -177,11 +177,11 @@ running development checks from the command line.
 
 ## Licensing and repository contents
 
-The bundled source and parameter files retain their historical academic
-license in [`iupred/LICENSE`](iupred/LICENSE). Their license terms still apply;
-bundling does not change them. Publication of these files must be authorized by
-the rights holder. Licensing of the laboratory's wrapper code is a separate decision;
-a wrapper `LICENSE` file has not been added.
+The bundled IUPred source and parameter files are covered by the academic
+license in [`iupred/LICENSE`](iupred/LICENSE). Bundling does not change the license
+terms. Publication of these files must be authorized by the rights holder.
+Licensing of the laboratory's wrapper code is a separate decision; a wrapper
+`LICENSE` file has not been added.
 
 The repository includes source, parameter files, provenance metadata, documentation
 and test inputs. Compiled executables, downloaded archives, local installations,
